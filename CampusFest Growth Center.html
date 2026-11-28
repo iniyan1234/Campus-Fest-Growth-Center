@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>CampusFest Growth Center</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1c2333;--mu:#667;--bd:#e3e6ef;--pr:#2b5797;--ok:#1a9e5c;--wa:#d98a00;--bad:#d23c3c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151d;--card:#1c212d;--tx:#e8ebf3;--mu:#9aa3b8;--bd:#2c3345;--pr:#6c9be0;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Arial,Helvetica,sans-serif}
+h1{font-size:20px;margin:0}h2{font-size:15px;margin:0 0 8px}.wrap{max-width:1200px;margin:auto;padding:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.sub{color:var(--mu);font-size:12px}.grid{display:grid;gap:10px}.k4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px}
+.kpi b{display:block;font-size:22px}.kpi span{color:var(--mu);font-size:12px}
+.two{grid-template-columns:1fr 1fr}@media(max-width:860px){.two{grid-template-columns:1fr}}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{padding:5px 6px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,td.l,th.l{text-align:left}th{color:var(--mu);font-weight:600}
+input,select,button,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:4px 6px}
+td input[type=number]{width:78px;text-align:right}button{cursor:pointer;background:var(--pr);color:#fff;border:0;padding:6px 10px}button.g{background:transparent;color:var(--pr);border:1px solid var(--bd)}
+.pill{padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;color:#fff}.Scale{background:var(--ok)}.Fix{background:var(--wa)}.Cut{background:var(--bad)}.Hold{background:#7a8399}
+.fr{display:flex;align-items:center;gap:8px;margin:3px 0}.fr .n{width:150px;font-size:12px}.fr .b{height:16px;background:var(--pr);border-radius:3px;min-width:2px}.fr .v{font-size:12px;color:var(--mu)}
+#chat{height:330px;overflow:auto;border:1px solid var(--bd);border-radius:8px;padding:8px;margin-bottom:6px;background:var(--bg)}
+.m{margin:6px 0;white-space:pre-wrap}.m.u{color:var(--pr);font-weight:700}.m.p{border:1px dashed var(--wa);padding:6px;border-radius:6px}
+.row{display:flex;gap:6px;flex-wrap:wrap}.row input{flex:1;min-width:120px}.chips button{background:transparent;color:var(--pr);border:1px solid var(--bd);font-size:12px;margin:2px 2px 2px 0}
+.od{color:var(--bad);font-weight:700}
+</style></head><body><div class="wrap">
+<div class="top"><div><h1>CampusFest Growth Center</h1><div class="sub">Challenge A: attendee growth. Actuals from the supplied dataset (deduped, external, verified scans); plan columns are editable assumptions. <span id="sv">loading…</span></div></div>
+<div class="row"><button class="g" id="rst">Reset plan</button></div></div>
+<div class="grid k4" id="kpi"></div>
+<div class="grid two" style="margin-top:10px">
+<div class="card"><h2>Funnel (actuals, all campaigns)</h2><div id="fun"></div><div class="sub" id="funn"></div></div>
+<div class="card"><h2>Targets vs actuals vs projection</h2><div id="tv"></div><div class="sub">Base = reallocation plan below (marginal cost 1.5× on added budget). Stretch adds show-up uplift (input below).</div>
+<div class="row" style="margin-top:6px"><label>Paid/Creator show-up uplift (pp) <input id="up" type="number" value="0" style="width:60px"></label><label>Other-channel uplift (pp) <input id="up2" type="number" value="0" style="width:60px"></label></div></div></div>
+<div class="card sc" style="margin-top:10px"><h2>Campaign diagnosis &amp; budget plan (edit blue columns)</h2><table id="ct"></table>
+<div class="sub">Rules: Scale = show-up ≥75% and ₹/attendee &lt;₹110. Cut = show-up &lt;60% and ₹/attendee &gt;₹250. Fix = show-up &lt;60% or ₹/attendee &gt;₹150. Else Hold.</div></div>
+<div class="grid two" style="margin-top:10px">
+<div class="card"><h2>Actions &amp; tasks</h2><div class="row"><input id="tt" placeholder="New task"><select id="tc"></select><input id="to" placeholder="Owner" style="max-width:110px"><input id="td" type="date"><button id="ta">Add</button></div>
+<div class="sc"><table id="tk"></table></div></div>
+<div class="card"><h2>AI Growth Analyst</h2><div id="chat"></div>
+<div class="chips" id="chips"></div><div class="row"><input id="q" placeholder="Ask about performance, what to cut, calculations…"><button id="send">Ask</button></div>
+<div class="sub">Answers come from live app data via tools. Task creation needs your confirmation.</div></div></div>
+</div>
+<script id="seed" type="application/json">[{"id": "C01", "name": "Campus Ambassadors", "owner": "Meera Iyer", "regs": 520, "conf": 480, "att": 390, "ident": 600, "spend": 42000, "imp": 136929, "clicks": 4862, "reach": 89152, "lp": 3685, "starts": 968, "monthly": {"01": {"spend": 4300, "regs": 44}, "02": {"spend": 19350, "regs": 182}, "03": {"spend": 15050, "regs": 228}, "04": {"spend": 3300, "regs": 66}}, "plan": 52000, "regTarget": 594}, {"id": "C02", "name": "Paid Social", "owner": "Arjun Verma", "regs": 680, "conf": 580, "att": 340, "ident": 960, "spend": 93000, "imp": 325693, "clicks": 6867, "reach": 200922, "lp": 5282, "starts": 1145, "monthly": {"01": {"spend": 0, "regs": 0}, "02": {"spend": 52800, "regs": 467}, "03": {"spend": 33600, "regs": 169}, "04": {"spend": 6600, "regs": 44}}, "plan": 73000, "regTarget": 777}, {"id": "C03", "name": "Creator Partners", "owner": "Nisha Rao", "regs": 350, "conf": 290, "att": 175, "ident": 490, "spend": 59000, "imp": 209666, "clicks": 5274, "reach": 140926, "lp": 4066, "starts": 720, "monthly": {"01": {"spend": 0, "regs": 0}, "02": {"spend": 24400, "regs": 107}, "03": {"spend": 30500, "regs": 175}, "04": {"spend": 4100, "regs": 68}}, "plan": 39000, "regTarget": 400}, {"id": "C04", "name": "College Partnerships", "owner": "Meera Iyer", "regs": 450, "conf": 420, "att": 385, "ident": 500, "spend": 31000, "imp": 150205, "clicks": 6736, "reach": 98433, "lp": 5246, "starts": 841, "monthly": {"01": {"spend": 3150, "regs": 9}, "02": {"spend": 9450, "regs": 83}, "03": {"spend": 12600, "regs": 237}, "04": {"spend": 5800, "regs": 121}}, "plan": 53000, "regTarget": 514}, {"id": "C05", "name": "Student Referrals", "owner": "Dev Malhotra", "regs": 350, "conf": 320, "att": 275, "ident": 410, "spend": 19000, "imp": 72438, "clicks": 3453, "reach": 48915, "lp": 2575, "starts": 679, "monthly": {"01": {"spend": 0, "regs": 0}, "02": {"spend": 7800, "regs": 44}, "03": {"spend": 9750, "regs": 212}, "04": {"spend": 1450, "regs": 94}}, "plan": 39000, "regTarget": 400}, {"id": "C06", "name": "Organic Search", "owner": "Arjun Verma", "regs": 250, "conf": 225, "att": 195, "ident": 290, "spend": 14000, "imp": 68402, "clicks": 2404, "reach": 45091, "lp": 1893, "starts": 714, "monthly": {"01": {"spend": 3500, "regs": 43}, "02": {"spend": 4200, "regs": 88}, "03": {"spend": 4900, "regs": 86}, "04": {"spend": 1400, "regs": 33}}, "plan": 20000, "regTarget": 286}, {"id": "C07", "name": "Community Groups", "owner": "Nisha Rao", "regs": 200, "conf": 185, "att": 165, "ident": 250, "spend": 16000, "imp": 65682, "clicks": 2474, "reach": 42858, "lp": 1898, "starts": 481, "monthly": {"01": {"spend": 0, "regs": 0}, "02": {"spend": 6400, "regs": 47}, "03": {"spend": 6400, "regs": 116}, "04": {"spend": 3200, "regs": 37}}, "plan": 24000, "regTarget": 229}]</script>
+<script>
+const CAMPS=JSON.parse(document.getElementById('seed').textContent);
+const TG={attended:null,regs:3200,ident:3600,budget:300000,stretch:2550};
+const TODAY=new Date().toISOString().slice(0,10);
+const DEF=()=>({plan:Object.fromEntries(CAMPS.map(c=>[c.id,c.plan])),rt:Object.fromEntries(CAMPS.map(c=>[c.id,c.regTarget])),up:0,up2:0,
+tasks:[{id:1,t:'Launch squad-lock offer for Paid Social captains (A/B vs control)',o:'Arjun Verma',d:'2026-12-10',c:'C02',s:'Open'},{id:2,t:'Shift ₹20k from Creator Partners to Student Referrals',o:'Nisha Rao',d:'2026-12-05',c:'C03',s:'Open'},{id:3,t:'Add T-7 re-confirmation + 3-touch cap to nurture',o:'Meera Iyer',d:'2026-12-08',c:'C01',s:'In progress'},{id:4,t:'Set up sponsor pay-on-scan perk pool',o:'Dev Malhotra',d:'2026-12-15',c:'C05',s:'Open'},{id:5,t:'Investigate ~125 admitted people with no registration match',o:'Meera Iyer',d:'2026-11-20',c:'C04',s:'Open'}]});
+let S=DEF(),ref=null;
+const $=i=>document.getElementById(i),fm=n=>Math.round(n).toLocaleString('en-IN');
+function calc(){return CAMPS.map(c=>{const pl=S.plan[c.id],rt=S.rt[c.id],sh=c.att/c.regs,cpa=c.spend/c.att,dl=pl-c.spend,mult=dl>0?1.5:1;
+let add=dl/(cpa*mult);const paid=c.id=='C02'||c.id=='C03';const up=(paid?S.up:S.up2)/100;
+const proj=c.att+add+up*c.regs;
+let v='Hold';if(sh>=.75&&cpa<110)v='Scale';else if(sh<.6&&cpa>250)v='Cut';else if(sh<.6||cpa>150)v='Fix';
+return{...c,pl,rt,sh,cpa,dl,proj,v,gap:c.regs-rt,cr:c.starts/c.lp,conv:c.regs/c.starts}})}
+function render(){const R=calc(),T=k=>R.reduce((a,c)=>a+c[k],0),att=T('att'),proj=T('proj'),spend=T('spend'),plan=T('pl');
+$('kpi').innerHTML=[['Attended (actual)',fm(att),'verified external'],['Projected (plan)',fm(proj),'+'+Math.round((proj/att-1)*100)+'% vs actual'],['Cost / verified attendee','₹'+fm(spend/att),'plan: ₹'+fm(plan/proj)],['Plan budget','₹'+fm(plan)+' / ₹'+fm(TG.budget),plan>TG.budget?'OVER approved budget':'within approved'],['Open tasks',S.tasks.filter(x=>x.s!='Done').length,S.tasks.filter(x=>x.s!='Done'&&x.d<TODAY).length+' overdue']].map(k=>`<div class="card kpi"><span>${k[0]}</span><b>${k[1]}</b><span>${k[2]}</span></div>`).join('');
+const F=[['Reported reach',T('reach')],['Impressions',T('imp')],['Clicks',T('clicks')],['Landing sessions',T('lp')],['Registration starts',T('starts')],['Registrations',T('regs')],['Confirmed (latest status)',T('conf')],['Attended (verified)',att]],mx=F[1][1];
+$('fun').innerHTML=F.map(f=>`<div class="fr"><div class="n">${f[0]}</div><div class="b" style="width:${Math.max(1,f[1]/mx*55)}%"></div><div class="v">${fm(f[1])}</div></div>`).join('');
+$('funn').textContent=`Reach/impressions are anonymous platform counts, not unique people. Reg→attend ${(att/T('regs')*100).toFixed(1)}%; confirmed→attend ${(att/T('conf')*100).toFixed(1)}%.`;
+const bar=(l,v,m,col)=>`<div class="fr"><div class="n">${l}</div><div class="b" style="width:${v/m*55}%;background:${col}"></div><div class="v">${fm(v)}</div></div>`;
+$('tv').innerHTML=bar('Actual attended',att,TG.stretch,'#7a8399')+bar('Projected (live)',proj,TG.stretch,'var(--pr)')+bar('Stretch target',TG.stretch,TG.stretch,'var(--ok)')+`<div class="sub">Registrations ${fm(T('regs'))} vs revised goal ${fm(TG.regs)} (${(T('regs')/TG.regs*100).toFixed(0)}%). Identified people goal ${fm(TG.ident)}.</div>`;
+$('ct').innerHTML='<tr><th>Campaign</th><th>Regs</th><th>Target</th><th>Show-up</th><th>Spend ₹</th><th>₹/att</th><th>LP→start</th><th>Plan ₹</th><th>Reg target</th><th>Projected</th><th>Verdict</th></tr>'+R.map(c=>`<tr><td>${c.name}<div class="sub">${c.owner}</div></td><td>${c.regs}</td><td>${c.rt}</td><td>${(c.sh*100).toFixed(0)}%</td><td>${fm(c.spend)}</td><td>${fm(c.cpa)}</td><td>${(c.cr*100).toFixed(0)}%</td><td><input type="number" step="1000" data-p="${c.id}" value="${c.pl}"></td><td><input type="number" data-r="${c.id}" value="${c.rt}"></td><td>${fm(c.proj)}</td><td><span class="pill ${c.v}">${c.v}</span></td></tr>`).join('');
+$('tk').innerHTML='<tr><th>Task</th><th>Owner</th><th>Due</th><th>Status</th><th></th></tr>'+S.tasks.map(t=>`<tr><td class="l" style="white-space:normal">${esc(t.t)}<div class="sub">${esc(CAMPS.find(c=>c.id==t.c)?.name||'')}</div></td><td>${esc(t.o)}</td><td class="${t.s!='Done'&&t.d<TODAY?'od':''}">${t.d}</td><td><select data-s="${t.id}">${['Open','In progress','Done'].map(s=>`<option ${s==t.s?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="g" data-x="${t.id}">✕</button></td></tr>`).join('');
+$('up').value=S.up;$('up2').value=S.up2}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function save(){render();try{if(ref){await ref.set({json:JSON.stringify(S)});$('sv').textContent='saved';}else{localStorage.setItem('gc',JSON.stringify(S));$('sv').textContent='saved locally'}}catch(e){try{localStorage.setItem('gc',JSON.stringify(S))}catch(_){}$('sv').textContent='save failed'}}
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.p){S.plan[d.p]=+e.target.value}else if(d.r){S.rt[d.r]=+e.target.value}else if(d.s){S.tasks.find(t=>t.id==d.s).s=e.target.value}else if(e.target.id=='up'){S.up=+e.target.value}else if(e.target.id=='up2'){S.up2=+e.target.value}else return;save()});
+document.addEventListener('click',e=>{const x=e.target.dataset.x;if(x){S.tasks=S.tasks.filter(t=>t.id!=x);save()}});
+$('ta').onclick=()=>{if(!$('tt').value)return;addTask($('tt').value,$('to').value||'Unassigned',$('td').value||TODAY,$('tc').value);$('tt').value=''};
+function addTask(t,o,d,c){S.tasks.push({id:Date.now(),t,o,d,c,s:'Open'});save()}
+$('rst').onclick=()=>{if(confirm('Reset plan, targets and tasks to defaults?')){S=DEF();save()}};
+$('tc').innerHTML=CAMPS.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+// ---- chatbot
+const H=[];let pend=null;
+const say=(t,c='')=>{const d=document.createElement('div');d.className='m '+c;d.textContent=t;$('chat').appendChild(d);$('chat').scrollTop=1e9;return d};
+const TOOLS=[
+{name:'get_overview',description:'Event targets, budget, totals of actuals and live projection',execute:()=>{const R=calc();const T=k=>R.reduce((a,c)=>a+c[k],0);return{event:'CampusFest 2025 (12-13 Apr 2025), historical dataset',goals:{registrations:3200,identified_people:3600,approved_budget_inr:300000,stretch_attendees:TG.stretch},actual:{regs:T('regs'),confirmed:T('conf'),attended_verified_external:T('att'),spend_inr:T('spend')},plan_budget_inr:T('pl'),projected_attendees:Math.round(T('proj')),uplift_pp:{paid_creator:S.up,other:S.up2}}}},
+{name:'get_campaigns',description:'Per-campaign actuals, derived rates, editable plan values, projected attendees and verdict',execute:()=>calc().map(c=>({id:c.id,name:c.name,owner:c.owner,regs:c.regs,reg_target:c.rt,confirmed:c.conf,attended:c.att,identified:c.ident,spend_inr:c.spend,plan_budget_inr:c.pl,impressions:c.imp,clicks:c.clicks,landing_sessions:c.lp,reg_starts:c.starts,show_up_rate:+c.sh.toFixed(3),cost_per_attendee:Math.round(c.cpa),lp_to_start:+c.cr.toFixed(3),projected_attendees:Math.round(c.proj),verdict:c.v,monthly:c.monthly}))},
+{name:'get_tasks',description:'All tasks with owner, due date, status, linked campaign; today is '+TODAY,execute:()=>S.tasks},
+{name:'calc',description:'Evaluate an arithmetic expression (numbers, + - * / ( ) only)',inputSchema:{type:'object',properties:{expr:{type:'string'}},required:['expr']},execute:({expr})=>{if(!/^[\d\s+\-*/().%]+$/.test(expr))throw new Error('only arithmetic');return Function('return ('+expr+')')()}},
+{name:'propose_task',description:'Propose a task for the user to confirm; does NOT create it',inputSchema:{type:'object',properties:{title:{type:'string'},owner:{type:'string'},due:{type:'string'},campaign_id:{type:'string'}},required:['title','campaign_id']},execute:p=>{pend={t:p.title,o:p.owner||'Unassigned',d:p.due||TODAY,c:p.campaign_id};const d=say('Proposed task: '+p.title+' ('+pend.o+', due '+pend.d+')','p');const b=document.createElement('button');b.textContent='Confirm & add';b.onclick=()=>{addTask(pend.t,pend.o,pend.d,pend.c);b.remove();say('Task added.')};d.appendChild(document.createElement('br'));d.appendChild(b);return'Shown to user; awaiting their confirmation. Do not claim it was created.'}}];
+const SYS=`You are the embedded Growth Analyst for a college festival attendee-growth campaign. Use ONLY tool data (call get_overview/get_campaigns/get_tasks, and calc for arithmetic) — never generic knowledge or invented numbers. The data is the user's live app state; plan values and tasks may have changed, so re-fetch when asked. Distinguish evidence (dataset actuals) from assumptions (plan budgets, 1.5x marginal cost, uplift pp, reg targets which were allocated pro-rata from the 3200 goal). Reach/impressions are anonymous platform counts, not people. Recommend scale/fix/cut with numbers. The dataset has NO: venue capacity, ticket price/revenue, demographics, per-day attendance, per-person cost, sponsor cash, causal lift, or channel data beyond the 7 campaigns. If asked, say plainly the data cannot answer and what would be needed. Cost/attendee = spend/verified attended. For follow-ups use prior turns. To suggest an action, call propose_task (user must confirm). Be concise.`;
+async function ask(text){say(text,'u');H.push({role:'user',content:text});const out=say('Thinking…');
+try{const sample=await claude.use('sample');if(!sample){out.textContent='AI unavailable in this view (sample capability not granted).';return}
+const r=await sample([{role:'user',content:SYS+'\n\nConversation:\n'+H.map(m=>m.role+': '+m.content).join('\n')}].slice(-1),{tools:TOOLS,cache:false,onText:({text})=>{out.textContent=text}});
+out.textContent=r.text;H.push({role:'assistant',content:r.text})}catch(e){out.textContent='AI error: '+(e.message||e.code)}}
+$('send').onclick=()=>{const v=$('q').value.trim();if(v){$('q').value='';ask(v)}};$('q').onkeydown=e=>{if(e.key=='Enter')$('send').click()};
+$('chips').innerHTML=['Which campaigns should we scale, fix or stop?','Why is paid social underperforming?','What happens if I move ₹10k from Creators to Referrals?','What is our venue capacity utilisation?','Create a task to fix the paid social show-up'].map(q=>`<button>${q}</button>`).join('');
+$('chips').onclick=e=>{if(e.target.tagName=='BUTTON')ask(e.target.textContent)};
+// ---- boot
+render();
+(async()=>{try{const db=await claude.use('db');if(db){ref=db.doc('growth/state');const s=await ref.get();if(s.exists&&s.data().json){S=Object.assign(DEF(),JSON.parse(s.data().json))}$('sv').textContent='synced';}else{const l=localStorage.getItem('gc');if(l)S=Object.assign(DEF(),JSON.parse(l));$('sv').textContent='local mode'}}catch(e){$('sv').textContent='local mode'}render()})();
+</script></body></html>
